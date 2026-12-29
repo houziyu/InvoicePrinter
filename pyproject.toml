@@ -1,0 +1,35 @@
+[project]
+name = "invoice-printer"
+version = "1.3.0"
+description = "面向 Windows 的本地离线 PDF / OFD / 图片发票批量排版与打印工具"
+readme = "README.md"
+license = { text = "AGPL-3.0-only" }
+requires-python = ">=3.11"
+dependencies = [
+    "PyMuPDF==1.28.2",
+    "Pillow==12.3.0",
+    "pywin32==312",
+    "tkinterdnd2==0.6.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pyinstaller==6.22.3",
+    "ruff>=0.6.0",
+    "mypy>=1.11.0",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+exclude = ["build", "dist", "release", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.13"
+ignore_missing_imports = true
+warn_unused_ignores = true
+exclude = "(build|dist|release|\\.venv)"

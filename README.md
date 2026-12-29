@@ -1,8 +1,8 @@
 # 简印 · 发票打印
 
-面向 Windows 的本地 PDF / 图片发票排版与打印工具。将多张发票放在同一张纸上，先预览，再打印或导出 PDF。
+面向 Windows 的本地 PDF / OFD / 图片发票排版与打印工具。将多张发票放在同一张纸上，先预览，再打印或导出 PDF。
 
-基于 Python、Tkinter 和 PyMuPDF 开发，无需登录。程序在本地读取和处理 PDF、图片，不向在线服务上传发票。
+基于 Python、Tkinter 和 PyMuPDF 开发，无需登录。程序在本地读取和处理 PDF、OFD 与图片，不向在线服务上传发票。
 
 ## 下载成品
 
@@ -10,22 +10,22 @@ Windows 10 / 11（64 位）用户可以直接[下载 InvoicePrinter.exe](https:/
 
 完整压缩包、校验文件和历史版本见 [Releases 发布页面](https://github.com/houziyu/InvoicePrinter/releases)。程序首次启动需要解压运行组件，可能等待数秒。
 
-本次版本为 **v1.2.0**，新增图片格式支持，详细变更见 [更新记录](CHANGELOG.md)。
+本次版本为 **v1.3.0**，新增 OFD 电子发票支持、四合一拼版、旋转适配、双面打印、ZIP 压缩包导入、疑似重复发票检测与清单导出，并完成模块化架构重构与性能优化，详细变更见 [更新记录](CHANGELOG.md)。
 
 ## 功能
 
-- **批量导入**：选择或拖入 PDF、PNG、JPG/JPEG、BMP、TIF/TIFF、WebP、GIF，也可拖入文件夹（读取第一层支持的文件）；多页 PDF / TIFF 按页加入列表，动画图片使用首帧，相同路径下的相同页自动去重。后台读取提供进度与取消，问题文件可查看全部记录。
-- **图片排版**：图片可与 PDF 混合预览、拼版、打印和导出 PDF，保持宽高比及原始像素，自动校正 EXIF 方向，透明区域铺白底。
-- **列表管理**：支持缩略图与紧凑列表，按导入顺序、文件名或金额排序，也可拖动缩略图或文件名调整顺序。“添加顺序”可恢复原始导入顺序。
-- **勾选与撤销**：只输出已勾选发票；筛选不会改变勾选状态，“全选当前 / 取消当前”仅影响当前筛选结果。可单独或批量移除、清空，并撤销最近 20 次移除；原始文件保留。
-- **排版预览**：支持翻页、缩放、适合整页 / 宽度、滚动与拖动查看，以及每页 1 张、上下 2 张、左右 2 张三种布局。点击已勾选发票可定位并高亮预览位置。
-- **纸张设置**：支持 A4、A5、Letter，纵向或横向，0–50 mm 页边距及裁剪线。
+- **批量导入**：选择或拖入 PDF、OFD 电子发票、PNG、JPG/JPEG、BMP、TIF/TIFF、WebP、GIF、ZIP 压缩包或文件夹（默认读取第一层，可勾选包含子文件夹）；多页 PDF / OFD / TIFF 按页加入列表，动画图片使用首帧，相同路径下的相同页自动去重，并按文件内容哈希与发票号码标记**疑似重复发票**。后台读取提供进度与取消，问题文件可查看全部记录。
+- **图片与 OFD 排版**：图片与 OFD 电子发票均可与 PDF 混合预览、拼版、打印和导出 PDF；JPEG 无损直通嵌入避免体积膨胀，自动校正 EXIF 方向，透明区域铺白底，并内置转换缓存提升大批量预览速度。
+- **列表管理与旋转**：支持缩略图与紧凑列表，按导入顺序、文件名或金额排序，也可拖动调整顺序、单张旋转 90°；“添加顺序”可恢复原始导入顺序。点击跳转预览采用增量高亮更新，大批量操作不卡顿。
+- **勾选与撤销**：只输出已勾选发票；筛选（未识别 / 待核对 / 疑似重复）不会改变勾选状态，“全选当前 / 取消当前”仅影响当前筛选结果。可单独或批量移除、清空，并撤销最近 20 次移除；原始文件保留。
+- **排版预览**：支持翻页、缩放、适合整页 / 宽度、滚动与拖动查看，支持**每页 1 张、上下 2 张、左右 2 张、四合一（2×2）**四种布局及**自动旋转适配版位**。点击已勾选发票可定位并高亮当页全部对应份数槽位。
+- **纸张与裁剪线**：支持 A4、A5、Letter，纵向或横向，0–50 mm 页边距，以及防侵入四角裁剪标记与中缝虚线分割线。
 - **多份输出**：按每张发票连续排版；例如 A、B 各 2 份，上下两张布局会生成 `A+A`、`B+B`。
-- **金额核对**：汇总已选发票的已识别金额，自动识别结果标为待核对。支持筛选未识别 / 待核对发票，点击金额核对或更正（不修改原文件）；图片金额需手动填写。
-- **打印与导出**：支持打印机刷新、驱动属性、打印队列和后台打印提交 / 导出。导出禁止覆盖清单中的源 PDF 或图片，并采用临时文件原子替换，避免失败时损坏已有目标文件。
-- **设置记忆**：记住纸张、方向、版式、裁剪线、边距、打印机和紧凑列表偏好。重启后每张份数恢复为 1。
+- **金额核对与清单导出**：自动识别 PDF/OFD 价税合计金额（兼容数电票长中文大写）与发票号码，汇总已选金额；支持一键**复制汇总**或**导出 CSV 清单**（UTF-8 BOM，Excel 直接打开）。图片金额可手动填写。
+- **打印与导出**：支持单面 / 双面（长边、短边翻转），兼容仅支持单面的打印机驱动与非等比 DPI 打印机；支持打印机刷新、驱动属性、打印队列与后台打印/导出。导出禁止覆盖清单中的源文件，采用临时文件原子替换。
+- **设置记忆与快捷键**：记住纸张、方向、版式、自动旋转、单双面、裁剪线样式、边距、打印机、紧凑列表与目录递归偏好；重启后每张份数恢复为 1。支持 `Ctrl+O`、`Ctrl+Z`、`Ctrl+P`、`Ctrl+S`、`Ctrl+A`、`Delete`、方向键翻页与 `Ctrl+±/0` 缩放，顶栏提供“关于与许可”查看内置开源协议。
 
-打印任务会请求与预览一致的纸张、方向及单面打印。份数已在排版中展开，打印机驱动份数固定为 1，避免重复输出。
+打印任务会请求与预览一致的纸张、方向及单双面打印。份数已在排版中展开，打印机驱动份数固定为 1，避免重复输出。
 
 ## 运行环境
 
@@ -75,15 +75,16 @@ python -m venv .venv
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
-.\build.ps1
+.\build.ps1            # 构建单文件 dist/InvoicePrinter.exe
+.\build.ps1 -Portable  # 构建免解压绿色目录版 dist/InvoicePrinter-portable/
 ```
 
-脚本会安装依赖、生成图标，并通过 PyInstaller 打包，输出为 `dist/InvoicePrinter.exe`。
+脚本会安装构建依赖（`requirements-dev.txt`）、生成图标，并统一通过 `InvoicePrinter.spec` 打包。
 
 如果 PowerShell 阻止脚本运行，可直接使用虚拟环境中的 Python 执行构建步骤：
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe make_icon.py
 .\.venv\Scripts\python.exe -m PyInstaller --noconfirm --clean InvoicePrinter.spec
 ```
@@ -124,17 +125,31 @@ EXE 已包含运行组件。首次启动时，单文件程序需要解压组件�
 
 ```text
 InvoicePrinter/
-├── invoice_printer.py       # 界面、PDF 排版、金额提取与打印
+├── invoice_printer.py       # 入口脚本与兼容 API 门面
+├── jianyin/                 # 模块化核心包
+│   ├── constants.py         # 版本号、纸张规格、配色与资源路径
+│   ├── models.py            # 数据模型、金额解析与重复发票检测
+│   ├── extractor.py         # 发票金额与发票号码提取
+│   ├── ofd.py               # 纯 Python OFD 电子发票解析器
+│   ├── document.py          # PDF / OFD / 图片 / ZIP 读取、缩略图与缓存
+│   ├── composer.py          # 1/2/4 拼版、旋转适配、防侵入裁剪线与预览渲染
+│   ├── printer.py           # Windows DEVMODE 与非等比 DPI 兼容打印
+│   ├── storage.py           # 偏好持久化、原子导出与 CSV 清单生成
+│   └── ui/                  # Tkinter 主界面与对话框
 ├── make_icon.py             # 图标生成脚本
-├── app.ico                 # 应用图标
-├── build.ps1               # Windows 构建脚本
-├── InvoicePrinter.spec     # PyInstaller 构建配置
-├── requirements.txt        # 固定版本依赖
-├── tests/                  # 自动化测试
-├── licenses/               # 第三方许可原文和来源说明
-├── LICENSE                 # AGPL-3.0 协议全文
+├── app.ico                  # 应用图标
+├── build.ps1                # Windows 构建脚本（支持单文件与便携版）
+├── InvoicePrinter.spec      # PyInstaller 统一构建配置
+├── pyproject.toml           # 项目元数据与 ruff / mypy 配置
+├── requirements.txt         # 运行依赖
+├── requirements-dev.txt     # 构建与开发依赖
+├── scripts/release.py       # 统一发布打包与 SHA-256 校验脚本
+├── .github/workflows/ci.yml # Windows CI 测试与自动发布工作流
+├── tests/                   # 自动化测试与虚拟打印检查
+├── licenses/                # 第三方许可原文和来源说明
+├── LICENSE                  # AGPL-3.0 协议全文
 ├── THIRD_PARTY_NOTICES.md   # 第三方组件声明
-└── CONTRIBUTING.md         # 贡献指南
+└── CONTRIBUTING.md          # 贡献指南
 ```
 
 ## 上传 GitHub 与发布

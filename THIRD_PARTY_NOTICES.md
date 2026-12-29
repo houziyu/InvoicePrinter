@@ -2,7 +2,7 @@
 
 本项目使用以下第三方软件。各组件的版权归原作者所有，项目自身的 AGPL-3.0-only 授权不改变第三方组件的独立许可条件。
 
-以下版本对应当前 [requirements.txt](requirements.txt)。许可原文保存于 [licenses/](licenses/README.md)，主要从当前安装的发行包中原样复制；来源及具体文件见目录索引。
+以下版本对应当前 [requirements.txt](requirements.txt) 与 [requirements-dev.txt](requirements-dev.txt)。许可原文保存于 [licenses/](licenses/README.md)，主要从当前安装的发行包中原样复制；来源及具体文件见目录索引。
 
 ## 直接依赖
 
@@ -20,7 +20,7 @@
 
 EXE 通常还包含构建环境中的 Python、Tcl / Tk，以及被依赖库打包的原生组件。
 
-- **Python**：采用 PSF 及历史许可，见 [Python 发行包完整许可](licenses/Python/LICENSE.txt)。当前许可副本来自 Python 3.13.12。
+- **Python**：采用 PSF 及历史许可，见 [Python 发行包完整许可](licenses/Python/LICENSE.txt)。当前许可副本来自 Python 3.13 系列发行包。
 - **Tcl**：采用其宽松许可，见 [Tcl 许可](licenses/Tcl/license.terms)。副本来自上游 `core-8-6-branch`。
 - **Tk**：采用其宽松许可，见 [Tk 许可](licenses/Tk/license.terms)。副本来自当前 Python 安装的 Tk 8.6。
 
@@ -35,7 +35,7 @@ EXE 通常还包含构建环境中的 Python、Tcl / Tk，以及被依赖库打�
 - [PyMuPDF 1.28.2 源码](https://github.com/pymupdf/PyMuPDF/tree/1.28.2)；也可在 [PyPI 对应版本](https://pypi.org/project/PyMuPDF/1.28.2/#files)获取源码发行包。
 - [MuPDF 1.28.2 源码](https://github.com/ArtifexSoftware/mupdf/tree/1.28.2)；取得源码时应同时取得该版本构建所需的子模块和第三方源码。
 - [Pillow 源码](https://github.com/python-pillow/Pillow)、[pywin32 源码](https://github.com/mhammond/pywin32)、[tkinterdnd2 源码](https://github.com/Eliav2/tkinterdnd2)、[tkdnd 源码](https://github.com/petasis/tkdnd)、[PyInstaller 源码](https://github.com/pyinstaller/pyinstaller)。
-- [CPython 3.13.12 源码](https://github.com/python/cpython/tree/v3.13.12)、[Tcl 源码](https://github.com/tcltk/tcl)、[Tk 源码](https://github.com/tcltk/tk)。
+- [CPython 3.13 源码](https://github.com/python/cpython/tags)（当前构建使用 3.13.17，历史构建记录见对应 Release 中的 `build-environment.txt`）、[Tcl 源码](https://github.com/tcltk/tcl)、[Tk 源码](https://github.com/tcltk/tk)。
 
 发布者应保存实际构建使用的精确版本、源码、修改和构建材料，保证源码下载入口与发布的二进制相符且持续可用。仅提供项目自己的 Python 文件或可变的上游主分支链接，不能完整履行适用的对应源码义务。
 
